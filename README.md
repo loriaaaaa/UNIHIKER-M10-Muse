@@ -43,7 +43,19 @@ Connect the UNIHIKER M10 by USB. In a terminal **on your computer**, use your bo
 ssh unihiker@10.1.2.3
 ```
 
-### 2. Install the Linux SDK
+### 2. Connect the UNIHIKER M10 to the internet
+
+The M10 needs internet access to download and install the Muse Linux SDK. If the board is already online, skip to step 3.
+
+In the SSH session **on the M10**, run the following command. Replace `YOUR_WIFI_NAME` and `YOUR_WIFI_PASSWORD` with your Wi-Fi network name and password.
+
+```sh
+sudo nmcli device wifi connect "YOUR_WIFI_NAME" password "YOUR_WIFI_PASSWORD"
+```
+
+Wait for `nmcli` to confirm that the connection is active before continuing.
+
+### 3. Install the Linux SDK
 
 Muse can execute commands with the selected user’s permissions. Review the [official SDK instructions](https://github.com/meta/muse-gadget-sdk/blob/main/linux/README.md) and use a dedicated account with limited permissions where possible. Installation requires sudo.
 
@@ -62,7 +74,7 @@ bash install.sh --run-as unihiker
 
 Paste the token only at the hidden SDK token prompt. Note the advertised `MuseGadget…` name.
 
-### 3. Pair your phone
+### 4. Pair your phone
 
 On a trusted network, open **Settings → Devices → Developer mode** in Muse and enable **Allow community devices**. Return to **Devices → +**, select the matching name and review the access request. Confirm the network if prompted.
 
@@ -70,7 +82,7 @@ On a trusted network, open **Settings → Devices → Developer mode** in Muse a
 
 Pairing closes after 10 minutes. Run `sudo musegadget pair` on the UNIHIKER M10 to reopen it.
 
-### 4. Verify the connection
+### 5. Verify the connection
 
 Send this message in Muse:
 
